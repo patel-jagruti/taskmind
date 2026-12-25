@@ -1,0 +1,12 @@
+{
+  "name": "taskmind",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix web install && npm --prefix web run build",
+    "start": "node --env-file-if-exists=.env server/src/index.js",
+    "test": "npm --prefix server test",
+    "eval:parsing": "node --env-file-if-exists=.env eval/parsing.mjs",
+    "eval:retrieval": "node --env-file-if-exists=.env eval/retrieval.mjs",
+    "eval:security": "node --env-file-if-exists=.env eval/security.mjs"
+  }
+}

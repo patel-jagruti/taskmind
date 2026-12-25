@@ -1,0 +1,3795 @@
+{
+  "model": "llama3.2:3b",
+  "embedModel": "nomic-embed-text",
+  "ranAt": "2026-12-22T02:26:29.740Z",
+  "summary": {
+    "cases": 100,
+    "retried": 1,
+    "table": [
+      {
+        "metric": "valid",
+        "first response": "99.0% (99/100)",
+        "validation + retry": "99.0% (99/100)"
+      },
+      {
+        "metric": "title",
+        "first response": "68.0% (68/100)",
+        "validation + retry": "67.0% (67/100)"
+      },
+      {
+        "metric": "due_date",
+        "first response": "66.0% (66/100)",
+        "validation + retry": "65.0% (65/100)"
+      },
+      {
+        "metric": "priority",
+        "first response": "85.0% (85/100)",
+        "validation + retry": "85.0% (85/100)"
+      },
+      {
+        "metric": "tags",
+        "first response": "100.0% (100/100)",
+        "validation + retry": "99.0% (99/100)"
+      },
+      {
+        "metric": "all four",
+        "first response": "35.0% (35/100)",
+        "validation + retry": "35.0% (35/100)"
+      }
+    ],
+    "latencyMs": {
+      "median": 5896,
+      "p95": 7535
+    },
+    "meanTokensPerRequest": 275
+  },
+  "rows": [
+    {
+      "id": 1,
+      "input": "Remind me to follow up with the vendor",
+      "gold": {
+        "title": "follow up with the vendor",
+        "due_date": null,
+        "priority": "medium",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"follow up\",\n  \"due_date\": null,\n  \"priority\": \"medium\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "follow up",
+          "due_date": null,
+          "priority": "medium",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 7216,
+      "tokens": 257
+    },
+    {
+      "id": 2,
+      "input": "I need to submit the lab report on Sunday, asap, add the tags home and money",
+      "gold": {
+        "title": "submit the lab report",
+        "due_date": "2026-12-20",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"submit lab report\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "submit lab report",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 11169,
+      "tokens": 279
+    },
+    {
+      "id": 3,
+      "input": "Call the dentist today, whenever, no rush, tag it college",
+      "gold": {
+        "title": "call the dentist",
+        "due_date": "2026-12-14",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"call dentist\",\n  \"due_date\": null,\n  \"priority\": \"low\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "call dentist",
+          "due_date": null,
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5388,
+      "tokens": 263
+    },
+    {
+      "id": 4,
+      "input": "Don't let me forget to renew the library card in 3 days, low priority, tag it as work",
+      "gold": {
+        "title": "renew the library card",
+        "due_date": "2026-12-17",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"renew library card\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"low\",\n  \"tags\": [\"work\"] }"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "renew library card",
+          "due_date": "2026-12-17",
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6513,
+      "tokens": 280
+    },
+    {
+      "id": 5,
+      "input": "Add a task: pay the electricity bill tomorrow, high priority, tag it as work",
+      "gold": {
+        "title": "pay the electricity bill",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"pay electricity bill\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "pay electricity bill",
+          "due_date": "2026-12-15",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5896,
+      "tokens": 274
+    },
+    {
+      "id": 6,
+      "input": "Remind me to email Professor Shah in two weeks, it's urgent",
+      "gold": {
+        "title": "email Professor Shah",
+        "due_date": "2026-12-28",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"Email Professor Shah\",\n  \"due_date\": \"2026-12-28\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Email Professor Shah",
+          "due_date": "2026-12-28",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5401,
+      "tokens": 269
+    },
+    {
+      "id": 7,
+      "input": "I need to book train tickets the day after tomorrow, it's urgent, add the tags home and money",
+      "gold": {
+        "title": "book train tickets",
+        "due_date": "2026-12-16",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"book tickets\",\"due_date\":\"2026-12-16\",\"priority\":\"high\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "book tickets",
+          "due_date": "2026-12-16",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4197,
+      "tokens": 266
+    },
+    {
+      "id": 8,
+      "input": "Review the pull request on 22 December, tag it college",
+      "gold": {
+        "title": "review the pull request",
+        "due_date": "2026-12-22",
+        "priority": "medium",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"Review\",\n  \"due_date\": null,\n  \"priority\": \"medium\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Review",
+          "due_date": null,
+          "priority": "medium",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4701,
+      "tokens": 261
+    },
+    {
+      "id": 9,
+      "input": "Don't let me forget to water the plants next Tuesday, asap, tag it college",
+      "gold": {
+        "title": "water the plants",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"water plants\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "water plants",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6526,
+      "tokens": 274
+    },
+    {
+      "id": 10,
+      "input": "Add a task: prepare the seminar slides on January 5th, whenever, no rush, tag it as work",
+      "gold": {
+        "title": "prepare the seminar slides",
+        "due_date": "2027-01-05",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"prepare seminar slides\",\n  \"due_date\": \"2026-01-05\",\n  \"priority\": \"low\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "prepare seminar slides",
+          "due_date": "2026-01-05",
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6039,
+      "tokens": 280
+    },
+    {
+      "id": 11,
+      "input": "Remind me to update my resume on Friday, low priority",
+      "gold": {
+        "title": "update my resume",
+        "due_date": "2026-12-18",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"Update resume\",\n  \"due_date\": \"2026-12-18\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Update resume",
+          "due_date": "2026-12-18",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5791,
+      "tokens": 266
+    },
+    {
+      "id": 12,
+      "input": "I need to back up the laptop by the 31st of December, high priority, add the tags home and money",
+      "gold": {
+        "title": "back up the laptop",
+        "due_date": "2026-12-31",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"Backup laptop by 31st Dec\",\"due_date\":\"2026-12-31\",\"priority\":\"high\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Backup laptop by 31st Dec",
+          "due_date": "2026-12-31",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5188,
+      "tokens": 274
+    },
+    {
+      "id": 13,
+      "input": "Buy printer ink next Monday, high priority, add the tags home and money",
+      "gold": {
+        "title": "buy printer ink",
+        "due_date": "2026-12-21",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"Buy printer ink\",\"due_date\":\"2026-12-21\",\"priority\":\"high\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Buy printer ink",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4094,
+      "tokens": 261
+    },
+    {
+      "id": 14,
+      "input": "Don't let me forget to send the invoice, it's urgent, tag it college",
+      "gold": {
+        "title": "send the invoice",
+        "due_date": null,
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"send invoice\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "send invoice",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5967,
+      "tokens": 273
+    },
+    {
+      "id": 15,
+      "input": "Add a task: clean the hostel room on Sunday, tag it as work",
+      "gold": {
+        "title": "clean the hostel room",
+        "due_date": "2026-12-20",
+        "priority": "medium",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"clean\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "clean",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6253,
+      "tokens": 270
+    },
+    {
+      "id": 16,
+      "input": "Remind me to register for the workshop today, asap",
+      "gold": {
+        "title": "register for the workshop",
+        "due_date": "2026-12-14",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"register\",\n  \"due_date\": null,\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "register",
+          "due_date": null,
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 4450,
+      "tokens": 259
+    },
+    {
+      "id": 17,
+      "input": "I need to return the borrowed charger in 3 days, whenever, no rush",
+      "gold": {
+        "title": "return the borrowed charger",
+        "due_date": "2026-12-17",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"return charger\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "return charger",
+          "due_date": "2026-12-17",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 6085,
+      "tokens": 270
+    },
+    {
+      "id": 18,
+      "input": "Check the exam timetable tomorrow, low priority, add the tags home and money",
+      "gold": {
+        "title": "check the exam timetable",
+        "due_date": "2026-12-15",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"check exam timetable\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"low\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "check exam timetable",
+          "due_date": "2026-12-15",
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6183,
+      "tokens": 275
+    },
+    {
+      "id": 19,
+      "input": "Don't let me forget to draft the project abstract in two weeks, low priority, tag it college",
+      "gold": {
+        "title": "draft the project abstract",
+        "due_date": "2026-12-28",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"draft abstract\",\n  \"due_date\": \"2026-12-28\",\n  \"priority\": \"low\",\n  \"tags\": [\"college\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "draft abstract",
+          "due_date": "2026-12-28",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5512,
+      "tokens": 277
+    },
+    {
+      "id": 20,
+      "input": "Add a task: fix the login bug the day after tomorrow, high priority, tag it as work",
+      "gold": {
+        "title": "fix the login bug",
+        "due_date": "2026-12-16",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"fix login bug\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "fix login bug",
+          "due_date": "2026-12-15",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6572,
+      "tokens": 277
+    },
+    {
+      "id": 21,
+      "input": "I need to follow up with the vendor on 22 December, it's urgent, tag it as work",
+      "gold": {
+        "title": "follow up with the vendor",
+        "due_date": "2026-12-22",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"follow up\",\n  \"due_date\": \"2026-12-22\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "follow up",
+          "due_date": "2026-12-22",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6181,
+      "tokens": 277
+    },
+    {
+      "id": 22,
+      "input": "Submit the lab report next Tuesday",
+      "gold": {
+        "title": "submit the lab report",
+        "due_date": "2026-12-15",
+        "priority": "medium",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"submit\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "submit",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 4905,
+      "tokens": 259
+    },
+    {
+      "id": 23,
+      "input": "Don't let me forget to call the dentist on January 5th, asap, add the tags home and money",
+      "gold": {
+        "title": "call the dentist",
+        "due_date": "2027-01-05",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"call dentist\",\"due_date\":\"2026-01-05\",\"priority\":\"high\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "call dentist",
+          "due_date": "2026-01-05",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4569,
+      "tokens": 269
+    },
+    {
+      "id": 24,
+      "input": "Add a task: renew the library card on Friday, whenever, no rush, tag it college",
+      "gold": {
+        "title": "renew the library card",
+        "due_date": "2026-12-18",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"renew library card\",\n  \"due_date\": \"2026-12-18\",\n  \"priority\": \"low\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "renew library card",
+          "due_date": "2026-12-18",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5717,
+      "tokens": 277
+    },
+    {
+      "id": 25,
+      "input": "Remind me to pay the electricity bill by the 31st of December, whenever, no rush, tag it college",
+      "gold": {
+        "title": "pay the electricity bill",
+        "due_date": "2026-12-31",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"pay electricity bill\",\n  \"due_date\": \"2026-12-31\",\n  \"priority\": \"low\",\n  \"tags\": [\"college\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "pay electricity bill",
+          "due_date": "2026-12-31",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6024,
+      "tokens": 282
+    },
+    {
+      "id": 26,
+      "input": "I need to email Professor Shah next Monday, low priority, tag it as work",
+      "gold": {
+        "title": "email Professor Shah",
+        "due_date": "2026-12-21",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"email professor shah\", \"due_date\":\"2026-12-20\", \"priority\":\"low\", \"tags\":[\"work\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "email professor shah",
+          "due_date": "2026-12-20",
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4891,
+      "tokens": 264
+    },
+    {
+      "id": 27,
+      "input": "Book train tickets, high priority",
+      "gold": {
+        "title": "book train tickets",
+        "due_date": null,
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"book\",\n  \"due_date\": null,\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "book",
+          "due_date": null,
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 4553,
+      "tokens": 253
+    },
+    {
+      "id": 28,
+      "input": "Don't let me forget to review the pull request on Sunday, it's urgent, add the tags home and money",
+      "gold": {
+        "title": "review the pull request",
+        "due_date": "2026-12-20",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"review pull request\",\n  \"due_date\": \"2026-12-19\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "review pull request",
+          "due_date": "2026-12-19",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5610,
+      "tokens": 283
+    },
+    {
+      "id": 29,
+      "input": "Add a task: water the plants today, add the tags home and money",
+      "gold": {
+        "title": "water the plants",
+        "due_date": "2026-12-14",
+        "priority": "medium",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"water plants\",\n  \"due_date\": \"2026-12-14\",\n  \"priority\": \"high\",\n  \"tags\": [\n    \"home\",\n    \"money\"\n  ]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "water plants",
+          "due_date": "2026-12-14",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7389,
+      "tokens": 279
+    },
+    {
+      "id": 30,
+      "input": "Remind me to prepare the seminar slides in 3 days, asap, tag it college",
+      "gold": {
+        "title": "prepare the seminar slides",
+        "due_date": "2026-12-17",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"prepare seminar slides\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "prepare seminar slides",
+          "due_date": "2026-12-17",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6236,
+      "tokens": 277
+    },
+    {
+      "id": 31,
+      "input": "I need to update my resume tomorrow, asap, tag it as work",
+      "gold": {
+        "title": "update my resume",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"Update Resume\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Update Resume",
+          "due_date": "2026-12-15",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6348,
+      "tokens": 271
+    },
+    {
+      "id": 32,
+      "input": "Back up the laptop in two weeks, whenever, no rush",
+      "gold": {
+        "title": "back up the laptop",
+        "due_date": "2026-12-28",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"backup laptop\",\n  \"due_date\": \"2026-12-28\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "backup laptop",
+          "due_date": "2026-12-28",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5575,
+      "tokens": 266
+    },
+    {
+      "id": 33,
+      "input": "Don't let me forget to buy printer ink the day after tomorrow, low priority",
+      "gold": {
+        "title": "buy printer ink",
+        "due_date": "2026-12-16",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"buy printer ink\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "buy printer ink",
+          "due_date": "2026-12-15",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5503,
+      "tokens": 271
+    },
+    {
+      "id": 34,
+      "input": "Add a task: send the invoice on 22 December, high priority, add the tags home and money",
+      "gold": {
+        "title": "send the invoice",
+        "due_date": "2026-12-22",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"send invoice\",\n  \"due_date\": \"2026-12-22\",\n  \"priority\": \"high\",\n  \"tags\": [\n    \"home\",\n    \"money\"\n  ]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "send invoice",
+          "due_date": "2026-12-22",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7265,
+      "tokens": 285
+    },
+    {
+      "id": 35,
+      "input": "Remind me to clean the hostel room next Tuesday, it's urgent, tag it college",
+      "gold": {
+        "title": "clean the hostel room",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"clean hostel room\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "clean hostel room",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6313,
+      "tokens": 275
+    },
+    {
+      "id": 36,
+      "input": "I need to register for the workshop on January 5th, tag it as work",
+      "gold": {
+        "title": "register for the workshop",
+        "due_date": "2027-01-05",
+        "priority": "medium",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": "{\"title\":\"Register\",\"due_date\":\"2026-01-05\",\"priority\":\"high\",\"tags\":[\"work\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "Register",
+          "due_date": "2026-01-05",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 3677,
+      "tokens": 259
+    },
+    {
+      "id": 37,
+      "input": "Return the borrowed charger on Friday, tag it as work",
+      "gold": {
+        "title": "return the borrowed charger",
+        "due_date": "2026-12-18",
+        "priority": "medium",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\"title\":\"return charger\",\"due_date\":\"2026-12-18\",\"priority\":\"high\",\"tags\":[\"work\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "return charger",
+          "due_date": "2026-12-18",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4527,
+      "tokens": 254
+    },
+    {
+      "id": 38,
+      "input": "Don't let me forget to check the exam timetable by the 31st of December, asap",
+      "gold": {
+        "title": "check the exam timetable",
+        "due_date": "2026-12-31",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"check exam timetable\",\n  \"due_date\": \"2026-12-31\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "check exam timetable",
+          "due_date": "2026-12-31",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 8809,
+      "tokens": 275
+    },
+    {
+      "id": 39,
+      "input": "Add a task: draft the project abstract next Monday, whenever, no rush, add the tags home and money",
+      "gold": {
+        "title": "draft the project abstract",
+        "due_date": "2026-12-21",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"draft abstract\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"low\",\n  \"tags\": [\n    \"home\",\n    \"money\"\n  ]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "draft abstract",
+          "due_date": "2026-12-20",
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 8419,
+      "tokens": 286
+    },
+    {
+      "id": 40,
+      "input": "Remind me to fix the login bug, low priority, tag it college",
+      "gold": {
+        "title": "fix the login bug",
+        "due_date": null,
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"fix login bug\",\n  \"due_date\": null,\n  \"priority\": \"low\",\n  \"tags\": [\"college\"] }"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "fix login bug",
+          "due_date": null,
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5287,
+      "tokens": 266
+    },
+    {
+      "id": 41,
+      "input": "Follow up with the vendor on Sunday, high priority, tag it college",
+      "gold": {
+        "title": "follow up with the vendor",
+        "due_date": "2026-12-20",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"follow up\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "follow up",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5706,
+      "tokens": 270
+    },
+    {
+      "id": 42,
+      "input": "Don't let me forget to submit the lab report today, it's urgent, tag it as work",
+      "gold": {
+        "title": "submit the lab report",
+        "due_date": "2026-12-14",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"submit lab report\",\n  \"due_date\": \"2026-12-14\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "submit lab report",
+          "due_date": "2026-12-14",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7169,
+      "tokens": 278
+    },
+    {
+      "id": 43,
+      "input": "Add a task: call the dentist in 3 days, it's urgent",
+      "gold": {
+        "title": "call the dentist",
+        "due_date": "2026-12-17",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"call dentist\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "call dentist",
+          "due_date": "2026-12-17",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5691,
+      "tokens": 269
+    },
+    {
+      "id": 44,
+      "input": "Remind me to renew the library card tomorrow, add the tags home and money",
+      "gold": {
+        "title": "renew the library card",
+        "due_date": "2026-12-15",
+        "priority": "medium",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"renew library card\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "renew library card",
+          "due_date": "2026-12-15",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5942,
+      "tokens": 277
+    },
+    {
+      "id": 45,
+      "input": "I need to pay the electricity bill in two weeks, asap, add the tags home and money",
+      "gold": {
+        "title": "pay the electricity bill",
+        "due_date": "2026-12-28",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"Pay electricity bill\",\"due_date\":\"2026-12-28\",\"priority\":\"high\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Pay electricity bill",
+          "due_date": "2026-12-28",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4964,
+      "tokens": 266
+    },
+    {
+      "id": 46,
+      "input": "Email Professor Shah the day after tomorrow, whenever, no rush, tag it college",
+      "gold": {
+        "title": "email Professor Shah",
+        "due_date": "2026-12-16",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"follow up\",\n  \"due_date\": \"2026-12-16\",\n  \"priority\": \"low\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "follow up",
+          "due_date": "2026-12-16",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5464,
+      "tokens": 272
+    },
+    {
+      "id": 47,
+      "input": "Don't let me forget to book train tickets on 22 December, low priority, tag it as work",
+      "gold": {
+        "title": "book train tickets",
+        "due_date": "2026-12-22",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"book train tickets\",\n  \"due_date\": \"2026-12-22\",\n  \"priority\": \"low\",\n  \"tags\": [\"work\"] }"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "book train tickets",
+          "due_date": "2026-12-22",
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6181,
+      "tokens": 278
+    },
+    {
+      "id": 48,
+      "input": "Add a task: review the pull request next Tuesday, high priority",
+      "gold": {
+        "title": "review the pull request",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"review\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "review",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 4680,
+      "tokens": 266
+    },
+    {
+      "id": 49,
+      "input": "Remind me to water the plants on January 5th, high priority",
+      "gold": {
+        "title": "water the plants",
+        "due_date": "2027-01-05",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"water plants\",\n  \"due_date\": \"2026-01-05\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "water plants",
+          "due_date": "2026-01-05",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5282,
+      "tokens": 269
+    },
+    {
+      "id": 50,
+      "input": "I need to prepare the seminar slides on Friday, it's urgent, add the tags home and money",
+      "gold": {
+        "title": "prepare the seminar slides",
+        "due_date": "2026-12-18",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"prepare seminar slides\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "prepare seminar slides",
+          "due_date": "2026-12-17",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6411,
+      "tokens": 280
+    },
+    {
+      "id": 51,
+      "input": "Update my resume by the 31st of December, tag it college",
+      "gold": {
+        "title": "update my resume",
+        "due_date": "2026-12-31",
+        "priority": "medium",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\"title\":\"Update Resume\",\"due_date\":\"2026-12-31\",\"priority\":\"high\",\"tags\":[\"college\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "Update Resume",
+          "due_date": "2026-12-31",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4443,
+      "tokens": 257
+    },
+    {
+      "id": 52,
+      "input": "Don't let me forget to back up the laptop next Monday, asap, tag it as work",
+      "gold": {
+        "title": "back up the laptop",
+        "due_date": "2026-12-21",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"back up laptop\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "back up laptop",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6020,
+      "tokens": 278
+    },
+    {
+      "id": 53,
+      "input": "Add a task: buy printer ink, whenever, no rush, tag it as work",
+      "gold": {
+        "title": "buy printer ink",
+        "due_date": null,
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"buy printer ink\",\n  \"due_date\": null,\n  \"priority\": \"low\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "buy printer ink",
+          "due_date": null,
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5391,
+      "tokens": 268
+    },
+    {
+      "id": 54,
+      "input": "Remind me to send the invoice on Sunday, low priority",
+      "gold": {
+        "title": "send the invoice",
+        "due_date": "2026-12-20",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"send invoice\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "send invoice",
+          "due_date": "2026-12-20",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5472,
+      "tokens": 266
+    },
+    {
+      "id": 55,
+      "input": "I need to clean the hostel room today, low priority, add the tags home and money",
+      "gold": {
+        "title": "clean the hostel room",
+        "due_date": "2026-12-14",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"clean\",\"due_date\":\"2026-12-14\",\"priority\":\"low\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "clean",
+          "due_date": "2026-12-14",
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4061,
+      "tokens": 262
+    },
+    {
+      "id": 56,
+      "input": "Register for the workshop in 3 days, high priority, tag it college",
+      "gold": {
+        "title": "register for the workshop",
+        "due_date": "2026-12-17",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"Register\",\"due_date\":\"2026-12-17\",\"priority\":\"high\",\"tags\":[\"college\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Register",
+          "due_date": "2026-12-17",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4412,
+      "tokens": 257
+    },
+    {
+      "id": 57,
+      "input": "Don't let me forget to return the borrowed charger tomorrow, it's urgent, tag it college",
+      "gold": {
+        "title": "return the borrowed charger",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"return charger\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "return charger",
+          "due_date": "2026-12-15",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6217,
+      "tokens": 275
+    },
+    {
+      "id": 58,
+      "input": "Add a task: check the exam timetable in two weeks, tag it as work",
+      "gold": {
+        "title": "check the exam timetable",
+        "due_date": "2026-12-28",
+        "priority": "medium",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"check exam timetable\",\n  \"due_date\": \"2026-12-28\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "check exam timetable",
+          "due_date": "2026-12-28",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6411,
+      "tokens": 273
+    },
+    {
+      "id": 59,
+      "input": "Remind me to draft the project abstract the day after tomorrow, asap",
+      "gold": {
+        "title": "draft the project abstract",
+        "due_date": "2026-12-16",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"draft abstract\",\n  \"due_date\": \"2026-12-16\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "draft abstract",
+          "due_date": "2026-12-16",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5711,
+      "tokens": 269
+    },
+    {
+      "id": 60,
+      "input": "I need to fix the login bug on 22 December, whenever, no rush, add the tags home and money",
+      "gold": {
+        "title": "fix the login bug",
+        "due_date": "2026-12-22",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": false,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"fix login bug\",\n  \"due_date\": \"2026-12-22\",\n  \"priority\": \"whenever\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": false,
+        "title": false,
+        "due_date": false,
+        "priority": false,
+        "tags": false,
+        "output": {
+          "title": "I need to fix the login bug on 22 December, whenever, no rush, add the tags home and money",
+          "due_date": null,
+          "priority": "medium",
+          "tags": []
+        }
+      },
+      "retried": true,
+      "latencyMs": 13776,
+      "tokens": 696
+    },
+    {
+      "id": 61,
+      "input": "Don't let me forget to follow up with the vendor next Tuesday, whenever, no rush, add the tags home and money",
+      "gold": {
+        "title": "follow up with the vendor",
+        "due_date": "2026-12-15",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"follow up with vendor\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"low\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "follow up with vendor",
+          "due_date": "2026-12-21",
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 8272,
+      "tokens": 286
+    },
+    {
+      "id": 62,
+      "input": "Add a task: submit the lab report on January 5th, low priority, tag it college",
+      "gold": {
+        "title": "submit the lab report",
+        "due_date": "2027-01-05",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"submit lab report\",\n  \"due_date\": \"2026-01-05\",\n  \"priority\": \"low\",\n  \"tags\": [\n    \"college\"\n  ]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "submit lab report",
+          "due_date": "2026-01-05",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5895,
+      "tokens": 281
+    },
+    {
+      "id": 63,
+      "input": "Remind me to call the dentist on Friday, high priority, tag it as work",
+      "gold": {
+        "title": "call the dentist",
+        "due_date": "2026-12-18",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"call dentist\",\n  \"due_date\": \"2026-12-18\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "call dentist",
+          "due_date": "2026-12-18",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6115,
+      "tokens": 273
+    },
+    {
+      "id": 64,
+      "input": "I need to renew the library card by the 31st of December, it's urgent",
+      "gold": {
+        "title": "renew the library card",
+        "due_date": "2026-12-31",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"Renew library card\",\n  \"due_date\": \"2026-12-31\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Renew library card",
+          "due_date": "2026-12-31",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5635,
+      "tokens": 274
+    },
+    {
+      "id": 65,
+      "input": "Pay the electricity bill next Monday",
+      "gold": {
+        "title": "pay the electricity bill",
+        "due_date": "2026-12-21",
+        "priority": "medium",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"pay electricity bill\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "pay electricity bill",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5956,
+      "tokens": 261
+    },
+    {
+      "id": 66,
+      "input": "Don't let me forget to email Professor Shah, asap, add the tags home and money",
+      "gold": {
+        "title": "email Professor Shah",
+        "due_date": null,
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"email professor shah\",\n  \"due_date\": null,\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "email professor shah",
+          "due_date": null,
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7239,
+      "tokens": 274
+    },
+    {
+      "id": 67,
+      "input": "Add a task: book train tickets on Sunday, asap, tag it college",
+      "gold": {
+        "title": "book train tickets",
+        "due_date": "2026-12-20",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"book train tickets\",\n  \"due_date\": \"2026-12-19\",\n  \"priority\": \"high\",\n  \"tags\": [\n    \"college\"\n  ]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "book train tickets",
+          "due_date": "2026-12-19",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6398,
+      "tokens": 277
+    },
+    {
+      "id": 68,
+      "input": "Remind me to review the pull request today, whenever, no rush, tag it as work",
+      "gold": {
+        "title": "review the pull request",
+        "due_date": "2026-12-14",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"review pull request\",\n  \"due_date\": null,\n  \"priority\": \"low\",\n  \"tags\": [\"work\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "review pull request",
+          "due_date": null,
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4983,
+      "tokens": 271
+    },
+    {
+      "id": 69,
+      "input": "I need to water the plants in 3 days, low priority, tag it as work",
+      "gold": {
+        "title": "water the plants",
+        "due_date": "2026-12-17",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"water plants\",\"due_date\":\"2026-12-17\",\"priority\":\"low\",\"tags\":[\"work\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "water plants",
+          "due_date": "2026-12-17",
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4364,
+      "tokens": 261
+    },
+    {
+      "id": 70,
+      "input": "Prepare the seminar slides tomorrow, high priority",
+      "gold": {
+        "title": "prepare the seminar slides",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"prepare\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "prepare",
+          "due_date": "2026-12-15",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5609,
+      "tokens": 261
+    },
+    {
+      "id": 71,
+      "input": "Don't let me forget to update my resume in two weeks, it's urgent, add the tags home and money",
+      "gold": {
+        "title": "update my resume",
+        "due_date": "2026-12-28",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"update resume\",\n  \"due_date\": \"2026-12-28\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "update resume",
+          "due_date": "2026-12-28",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7178,
+      "tokens": 282
+    },
+    {
+      "id": 72,
+      "input": "Add a task: back up the laptop the day after tomorrow, tag it college",
+      "gold": {
+        "title": "back up the laptop",
+        "due_date": "2026-12-16",
+        "priority": "medium",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"back up laptop\",\n  \"due_date\": \"2026-12-16\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "back up laptop",
+          "due_date": "2026-12-16",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6507,
+      "tokens": 273
+    },
+    {
+      "id": 73,
+      "input": "Remind me to buy printer ink on 22 December, tag it college",
+      "gold": {
+        "title": "buy printer ink",
+        "due_date": "2026-12-22",
+        "priority": "medium",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"buy printer ink\",\n  \"due_date\": \"2026-12-22\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "buy printer ink",
+          "due_date": "2026-12-22",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6714,
+      "tokens": 272
+    },
+    {
+      "id": 74,
+      "input": "I need to send the invoice next Tuesday, asap, tag it as work",
+      "gold": {
+        "title": "send the invoice",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"send invoice\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "send invoice",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6151,
+      "tokens": 272
+    },
+    {
+      "id": 75,
+      "input": "Clean the hostel room on January 5th, whenever, no rush",
+      "gold": {
+        "title": "clean the hostel room",
+        "due_date": "2027-01-05",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"clean\",\n  \"due_date\": \"2026-01-05\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "clean",
+          "due_date": "2026-01-05",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 6232,
+      "tokens": 267
+    },
+    {
+      "id": 76,
+      "input": "Don't let me forget to register for the workshop on Friday, low priority, add the tags home and money",
+      "gold": {
+        "title": "register for the workshop",
+        "due_date": "2026-12-18",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\": \"register for workshop\", \"due_date\": null, \"priority\": \"low\", \"tags\": [\"home\", \"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "register for workshop",
+          "due_date": null,
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5259,
+      "tokens": 270
+    },
+    {
+      "id": 77,
+      "input": "Add a task: return the borrowed charger by the 31st of December, high priority, add the tags home and money",
+      "gold": {
+        "title": "return the borrowed charger",
+        "due_date": "2026-12-31",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"return charger\",\n  \"due_date\": \"2026-12-31\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "return charger",
+          "due_date": "2026-12-31",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6078,
+      "tokens": 284
+    },
+    {
+      "id": 78,
+      "input": "Remind me to check the exam timetable next Monday, it's urgent, tag it college",
+      "gold": {
+        "title": "check the exam timetable",
+        "due_date": "2026-12-21",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"check exam timetable\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "check exam timetable",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6795,
+      "tokens": 275
+    },
+    {
+      "id": 79,
+      "input": "I need to draft the project abstract, it's urgent, tag it as work",
+      "gold": {
+        "title": "draft the project abstract",
+        "due_date": null,
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"Draft Project Abstract\",\n  \"due_date\": null,\n  \"priority\": \"high\",\n  \"tags\": [\"work\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Draft Project Abstract",
+          "due_date": null,
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4890,
+      "tokens": 267
+    },
+    {
+      "id": 80,
+      "input": "Fix the login bug on Sunday",
+      "gold": {
+        "title": "fix the login bug",
+        "due_date": "2026-12-20",
+        "priority": "medium",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"fix login\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "fix login",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5022,
+      "tokens": 260
+    },
+    {
+      "id": 81,
+      "input": "Add a task: follow up with the vendor today, asap",
+      "gold": {
+        "title": "follow up with the vendor",
+        "due_date": "2026-12-14",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"follow up\",\n  \"due_date\": \"2026-12-14\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "follow up",
+          "due_date": "2026-12-14",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5599,
+      "tokens": 267
+    },
+    {
+      "id": 82,
+      "input": "Remind me to submit the lab report in 3 days, whenever, no rush, add the tags home and money",
+      "gold": {
+        "title": "submit the lab report",
+        "due_date": "2026-12-17",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"submit lab report\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"low\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "submit lab report",
+          "due_date": "2026-12-17",
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7067,
+      "tokens": 284
+    },
+    {
+      "id": 83,
+      "input": "I need to call the dentist tomorrow, low priority, tag it college",
+      "gold": {
+        "title": "call the dentist",
+        "due_date": "2026-12-15",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"call dentist\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"low\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "call dentist",
+          "due_date": "2026-12-15",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5930,
+      "tokens": 270
+    },
+    {
+      "id": 84,
+      "input": "Renew the library card in two weeks, high priority, tag it as work",
+      "gold": {
+        "title": "renew the library card",
+        "due_date": "2026-12-28",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"Renew\", \"due_date\":\"2026-12-28\", \"priority\":\"high\", \"tags\":[\"work\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Renew",
+          "due_date": "2026-12-28",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4304,
+      "tokens": 262
+    },
+    {
+      "id": 85,
+      "input": "Don't let me forget to pay the electricity bill the day after tomorrow, high priority, tag it as work",
+      "gold": {
+        "title": "pay the electricity bill",
+        "due_date": "2026-12-16",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"pay electricity bill\",\n  \"due_date\": \"2026-12-16\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"] }"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "pay electricity bill",
+          "due_date": "2026-12-16",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5717,
+      "tokens": 279
+    },
+    {
+      "id": 86,
+      "input": "Add a task: email Professor Shah on 22 December, it's urgent",
+      "gold": {
+        "title": "email Professor Shah",
+        "due_date": "2026-12-22",
+        "priority": "high",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"email Professor Shah\",\n  \"due_date\": \"2026-12-22\",\n  \"priority\": \"high\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "email Professor Shah",
+          "due_date": "2026-12-22",
+          "priority": "high",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 5659,
+      "tokens": 270
+    },
+    {
+      "id": 87,
+      "input": "Remind me to book train tickets next Tuesday, add the tags home and money",
+      "gold": {
+        "title": "book train tickets",
+        "due_date": "2026-12-15",
+        "priority": "medium",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"book train tickets\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "book train tickets",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7044,
+      "tokens": 276
+    },
+    {
+      "id": 88,
+      "input": "I need to review the pull request on January 5th, asap, tag it college",
+      "gold": {
+        "title": "review the pull request",
+        "due_date": "2027-01-05",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"review\",\n  \"due_date\": \"2026-01-05\",\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "review",
+          "due_date": "2026-01-05",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5790,
+      "tokens": 274
+    },
+    {
+      "id": 89,
+      "input": "Water the plants on Friday, whenever, no rush, tag it college",
+      "gold": {
+        "title": "water the plants",
+        "due_date": "2026-12-18",
+        "priority": "low",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"water plants\",\n  \"due_date\": \"2026-12-18\",\n  \"priority\": \"low\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "water plants",
+          "due_date": "2026-12-18",
+          "priority": "low",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6015,
+      "tokens": 270
+    },
+    {
+      "id": 90,
+      "input": "Don't let me forget to prepare the seminar slides by the 31st of December, low priority, tag it as work",
+      "gold": {
+        "title": "prepare the seminar slides",
+        "due_date": "2026-12-31",
+        "priority": "low",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"prepare seminar slides\",\n  \"due_date\": \"2026-12-31\",\n  \"priority\": \"low\",\n  \"tags\": [\"work\"] }"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "prepare seminar slides",
+          "due_date": "2026-12-31",
+          "priority": "low",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6118,
+      "tokens": 282
+    },
+    {
+      "id": 91,
+      "input": "Add a task: update my resume next Monday, low priority",
+      "gold": {
+        "title": "update my resume",
+        "due_date": "2026-12-21",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"update resume\",\n  \"due_date\": \"2026-12-20\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "update resume",
+          "due_date": "2026-12-20",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 6149,
+      "tokens": 266
+    },
+    {
+      "id": 92,
+      "input": "Remind me to back up the laptop, high priority, add the tags home and money",
+      "gold": {
+        "title": "back up the laptop",
+        "due_date": null,
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"back up laptop\",\n  \"due_date\": \"2026-12-14\",\n  \"priority\": \"high\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "back up laptop",
+          "due_date": "2026-12-14",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 6601,
+      "tokens": 278
+    },
+    {
+      "id": 93,
+      "input": "I need to buy printer ink on Sunday, it's urgent, add the tags home and money",
+      "gold": {
+        "title": "buy printer ink",
+        "due_date": "2026-12-20",
+        "priority": "high",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\":\"Buy printer ink\",\"due_date\":\"2026-12-20\",\"priority\":\"high\",\"tags\":[\"home\",\"money\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Buy printer ink",
+          "due_date": "2026-12-20",
+          "priority": "high",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 4479,
+      "tokens": 265
+    },
+    {
+      "id": 94,
+      "input": "Send the invoice today, tag it college",
+      "gold": {
+        "title": "send the invoice",
+        "due_date": "2026-12-14",
+        "priority": "medium",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": "{\n  \"title\": \"send invoice\",\n  \"due_date\": null,\n  \"priority\": \"high\",\n  \"tags\": [\"college\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": false,
+        "tags": true,
+        "output": {
+          "title": "send invoice",
+          "due_date": null,
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5309,
+      "tokens": 258
+    },
+    {
+      "id": 95,
+      "input": "Don't let me forget to clean the hostel room in 3 days, asap, tag it as work",
+      "gold": {
+        "title": "clean the hostel room",
+        "due_date": "2026-12-17",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"clean\",\n  \"due_date\": \"2026-12-17\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"] \n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "clean",
+          "due_date": "2026-12-17",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5892,
+      "tokens": 278
+    },
+    {
+      "id": 96,
+      "input": "Add a task: register for the workshop tomorrow, whenever, no rush",
+      "gold": {
+        "title": "register for the workshop",
+        "due_date": "2026-12-15",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"register\",\n  \"due_date\": \"2026-12-15\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "register",
+          "due_date": "2026-12-15",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 6073,
+      "tokens": 267
+    },
+    {
+      "id": 97,
+      "input": "Remind me to return the borrowed charger in two weeks, whenever, no rush",
+      "gold": {
+        "title": "return the borrowed charger",
+        "due_date": "2026-12-28",
+        "priority": "low",
+        "tags": []
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"return charger\",\n  \"due_date\": \"2026-12-28\",\n  \"priority\": \"low\",\n  \"tags\": []\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "return charger",
+          "due_date": "2026-12-28",
+          "priority": "low",
+          "tags": []
+        }
+      },
+      "retried": false,
+      "latencyMs": 6638,
+      "tokens": 270
+    },
+    {
+      "id": 98,
+      "input": "I need to check the exam timetable the day after tomorrow, low priority, add the tags home and money",
+      "gold": {
+        "title": "check the exam timetable",
+        "due_date": "2026-12-16",
+        "priority": "low",
+        "tags": [
+          "home",
+          "money"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"check exam timetable\",\n  \"due_date\": \"2026-12-16\",\n  \"priority\": \"low\",\n  \"tags\": [\"home\", \"money\"]\n}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "check exam timetable",
+          "due_date": "2026-12-16",
+          "priority": "low",
+          "tags": [
+            "home",
+            "money"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7535,
+      "tokens": 281
+    },
+    {
+      "id": 99,
+      "input": "Draft the project abstract on 22 December, high priority, tag it college",
+      "gold": {
+        "title": "draft the project abstract",
+        "due_date": "2026-12-22",
+        "priority": "high",
+        "tags": [
+          "college"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": "{\"title\": \"Project Completion\", \"due_date\": \"2026-12-22\", \"priority\": \"high\", \"tags\": [\"college\"]}"
+      },
+      "guarded": {
+        "valid": true,
+        "title": false,
+        "due_date": true,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "Project Completion",
+          "due_date": "2026-12-22",
+          "priority": "high",
+          "tags": [
+            "college"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 5745,
+      "tokens": 265
+    },
+    {
+      "id": 100,
+      "input": "Don't let me forget to fix the login bug next Tuesday, it's urgent, tag it as work",
+      "gold": {
+        "title": "fix the login bug",
+        "due_date": "2026-12-15",
+        "priority": "high",
+        "tags": [
+          "work"
+        ]
+      },
+      "raw": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": "{\n  \"title\": \"fix login bug\",\n  \"due_date\": \"2026-12-21\",\n  \"priority\": \"high\",\n  \"tags\": [\"work\"] }"
+      },
+      "guarded": {
+        "valid": true,
+        "title": true,
+        "due_date": false,
+        "priority": true,
+        "tags": true,
+        "output": {
+          "title": "fix login bug",
+          "due_date": "2026-12-21",
+          "priority": "high",
+          "tags": [
+            "work"
+          ]
+        }
+      },
+      "retried": false,
+      "latencyMs": 7230,
+      "tokens": 278
+    }
+  ]
+}

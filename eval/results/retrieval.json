@@ -1,0 +1,144 @@
+{
+  "model": "llama3.2:3b",
+  "embedModel": "nomic-embed-text",
+  "ranAt": "2026-12-22T02:28:40.012Z",
+  "summary": {
+    "queries": 10,
+    "tasks": 40,
+    "recallAt5": 0.7,
+    "precisionAt5": 0.42,
+    "MRR": 0.692
+  },
+  "rows": [
+    {
+      "query": "What money do I owe or need to pay?",
+      "got": [
+        "Pay the electricity bill",
+        "Settle hostel mess fees",
+        "Charge the camera",
+        "Buy printer ink",
+        "Follow up with the vendor"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 1
+    },
+    {
+      "query": "Anything about my health?",
+      "got": [
+        "Book eye check-up",
+        "Buy allergy medicine",
+        "Submit the lab report",
+        "Practise interview questions",
+        "Renew phone recharge"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 1
+    },
+    {
+      "query": "What do I have to do for the conference?",
+      "got": [
+        "Watch the recorded lecture",
+        "Join the yoga session",
+        "Revise for operating systems exam",
+        "Register for AISCT",
+        "Email Professor Shah"
+      ],
+      "recallAt5": 0.3333333333333333,
+      "precisionAt5": 0.2,
+      "reciprocalRank": 0.25
+    },
+    {
+      "query": "Which travel arrangements are pending?",
+      "got": [
+        "Settle hostel mess fees",
+        "Plan the weekend trek",
+        "Reserve hotel in Pune",
+        "Renew passport",
+        "Collect the parcel"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 0.3333333333333333
+    },
+    {
+      "query": "What coursework is due?",
+      "got": [
+        "Watch the recorded lecture",
+        "Email Professor Shah",
+        "Revise for operating systems exam",
+        "Book eye check-up",
+        "Submit the lab report"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 0.3333333333333333
+    },
+    {
+      "query": "Household chores?",
+      "got": [
+        "Do the laundry",
+        "Clean the room",
+        "Book train tickets home",
+        "Feed the neighbour's cat",
+        "Phone grandmother"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 1
+    },
+    {
+      "query": "What should I fix in the code?",
+      "got": [
+        "Fix the login bug",
+        "Revise for operating systems exam",
+        "Book eye check-up",
+        "Feed the neighbour's cat",
+        "Add unit tests"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 1
+    },
+    {
+      "query": "Who do I need to contact?",
+      "got": [
+        "Call the dentist",
+        "Follow up with the vendor",
+        "Collect the parcel",
+        "Email Professor Shah",
+        "Review the pull request"
+      ],
+      "recallAt5": 0.6666666666666666,
+      "precisionAt5": 0.4,
+      "reciprocalRank": 0.5
+    },
+    {
+      "query": "What should I buy?",
+      "got": [
+        "Buy allergy medicine",
+        "Buy printer ink",
+        "Order a new keyboard",
+        "Get a birthday present for Riya",
+        "Book eye check-up"
+      ],
+      "recallAt5": 1,
+      "precisionAt5": 0.6,
+      "reciprocalRank": 0.5
+    },
+    {
+      "query": "Career related things?",
+      "got": [
+        "Update my resume",
+        "Practise interview questions",
+        "Register for AISCT",
+        "Finish DBMS assignment",
+        "Apply for the summer internship"
+      ],
+      "recallAt5": 1,
+      "precisionAt5": 0.6,
+      "reciprocalRank": 1
+    }
+  ]
+}
